@@ -1,0 +1,15 @@
+# Core NLP
+spacy>=3.7.0
+# After installing spaCy, also run:
+#   python -m spacy download en_core_web_sm
+
+# LanguageTool Python binding (optional — wraps the Java server)
+# language-tool-python>=2.7.1   # uncomment if you want auto-download of LT server
+
+# ML / future phase
+# transformers>=4.40.0
+# torch>=2.2.0
+# datasets>=2.18.0
+
+# Utilities
+requests>=2.31.0

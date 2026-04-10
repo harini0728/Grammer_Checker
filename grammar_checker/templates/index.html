@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GrammarChecker — AI Grammar Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:        #080a0f;
+  --bg1:       #0c0f17;
+  --bg2:       #10141f;
+  --bg3:       #151a28;
+  --glass:     rgba(255,255,255,0.03);
+  --glass2:    rgba(255,255,255,0.06);
+  --border:    rgba(255,255,255,0.06);
+  --border2:   rgba(255,255,255,0.1);
+  --border3:   rgba(255,255,255,0.16);
+  --text:      #f0f2f8;
+  --text2:     #7c8094;
+  --text3:     #3d4155;
+  --emerald:   #10b981;
+  --emerald2:  #059669;
+  --emerald-g: rgba(16,185,129,0.12);
+  --emerald-s: rgba(16,185,129,0.25);
+  --amber:     #f59e0b;
+  --amber-g:   rgba(245,158,11,0.12);
+  --red:       #ef4444;
+  --red-g:     rgba(239,68,68,0.1);
+  --blue:      #3b82f6;
+  --blue-g:    rgba(59,130,246,0.1);
+  --violet:    #8b5cf6;
+  --violet-g:  rgba(139,92,246,0.1);
+  --r12: 12px;
+  --r16: 16px;
+  --r20: 20px;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Geist',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── Background ── */
+.bg-scene{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(16,185,129,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(59,130,246,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 10% 60%, rgba(139,92,246,0.04) 0%, transparent 50%);
+}
+
+/* ── Nav ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:60px;
+  background:rgba(8,10,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Instrument Serif',serif;
+  font-size:20px;color:var(--text);
+  text-decoration:none;
+}
+
+.nav-logo-icon{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,var(--emerald),#059669);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+
+.nav-links{
+  display:flex;align-items:center;gap:4px;
+}
+
+.nav-link{
+  padding:6px 14px;border-radius:8px;
+  font-size:13px;color:var(--text2);
+  text-decoration:none;
+  transition:all 0.15s;
+  cursor:pointer;
+}
+.nav-link:hover{color:var(--text);background:var(--glass2);}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+
+.nav-btn{
+  padding:7px 16px;border-radius:var(--r12);
+  font-size:13px;font-family:'Geist',sans-serif;
+  cursor:pointer;transition:all 0.15s;
+}
+
+.nav-btn-ghost{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border2);
+}
+.nav-btn-ghost:hover{color:var(--text);border-color:var(--border3);}
+
+.nav-btn-solid{
+  background:var(--emerald);color:#fff;
+  border:1px solid transparent;
+  font-weight:500;
+}
+.nav-btn-solid:hover{background:var(--emerald2);box-shadow:0 0 20px rgba(16,185,129,0.3);}
+
+/* ── Main ── */
+main{
+  position:relative;z-index:1;
+  max-width:980px;margin:0 auto;
+  padding:60px 24px 120px;
+}
+
+/* ── Hero ── */
+.hero{text-align:center;margin-bottom:56px;}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--glass);
+  border:1px solid var(--border2);
+  border-radius:999px;padding:5px 14px 5px 8px;
+  font-size:12px;color:var(--text2);
+  margin-bottom:28px;
+  animation:fadeUp 0.5s ease both;
+}
+
+.hero-badge-dot{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--emerald-g);
+  border:1px solid var(--emerald-s);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-badge-dot::after{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--emerald);
+  animation:glow-pulse 2s ease-in-out infinite;
+}
+
+.hero h1{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(52px,8vw,88px);
+  line-height:1.0;font-weight:400;
+  color:var(--text);
+  margin-bottom:20px;
+  animation:fadeUp 0.5s 0.05s ease both;
+}
+
+.hero h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--emerald),#34d399,#6ee7b7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  font-size:17px;color:var(--text2);font-weight:300;
+  max-width:520px;margin:0 auto 40px;line-height:1.7;
+  animation:fadeUp 0.5s 0.1s ease both;
+}
+
+.hero-features{
+  display:flex;align-items:center;justify-content:center;gap:24px;
+  flex-wrap:wrap;
+  animation:fadeUp 0.5s 0.15s ease both;
+}
+
+.hero-feat{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;color:var(--text3);
+}
+
+.hero-feat svg{color:var(--emerald);}
+
+/* ── App Shell ── */
+.app-shell{
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.04);
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+
+/* App titlebar */
+.app-titlebar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+}
+
+.app-dots{display:flex;gap:7px;}
+.app-dots span{
+  width:11px;height:11px;border-radius:50%;
+  transition:filter 0.2s;
+}
+.app-dots span:nth-child(1){background:#ff5f57;}
+.app-dots span:nth-child(2){background:#febc2e;}
+.app-dots span:nth-child(3){background:#28c840;}
+
+.app-titlebar-center{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--text3);
+  font-family:'Geist Mono',monospace;
+}
+
+.app-titlebar-right{
+  display:flex;align-items:center;gap:8px;
+}
+
+.word-count{
+  font-size:11px;color:var(--text3);
+  font-family:'Geist Mono',monospace;
+}
+
+/* App body: editor + panel */
+.app-body{
+  display:grid;
+  grid-template-columns:1fr 280px;
+  min-height:480px;
+}
+
+/* ── Editor ── */
+.editor-pane{
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+}
+
+.editor-wrap{
+  flex:1;position:relative;
+}
+
+#editor-input{
+  position:absolute;inset:0;
+  background:transparent;border:none;outline:none;resize:none;
+  padding:28px;
+  font-family:'Geist',sans-serif;font-size:16px;
+  line-height:1.8;color:var(--text);
+  caret-color:var(--emerald);
+  z-index:2;color:transparent;
+  /* transparent text so highlight layer shows through */
+}
+#editor-input::selection{background:rgba(16,185,129,0.2);}
+#editor-input::placeholder{color:var(--text3);}
+
+#editor-highlight{
+  position:absolute;inset:0;
+  padding:28px;
+  font-family:'Geist',sans-serif;font-size:16px;
+  line-height:1.8;color:var(--text);
+  pointer-events:none;z-index:1;
+  white-space:pre-wrap;word-break:break-word;
+}
+
+.err-grammar{
+  border-bottom:2px solid var(--red);
+  background:rgba(239,68,68,0.08);
+  border-radius:2px;cursor:pointer;
+  position:relative;
+}
+.err-style{
+  border-bottom:2px solid var(--amber);
+  background:rgba(245,158,11,0.08);
+  border-radius:2px;cursor:pointer;
+}
+.err-spelling{
+  border-bottom:2px solid var(--blue);
+  background:rgba(59,130,246,0.08);
+  border-radius:2px;cursor:pointer;
+}
+
+.editor-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+  border-top:1px solid var(--border);
+  background:var(--bg2);
+}
+
+.toolbar-left{display:flex;gap:6px;}
+
+.tool-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:8px;
+  font-size:12px;color:var(--text2);
+  background:transparent;border:none;cursor:pointer;
+  transition:all 0.15s;font-family:'Geist',sans-serif;
+}
+.tool-btn:hover{background:var(--glass2);color:var(--text);}
+
+.btn-check-main{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 20px;border-radius:var(--r12);
+  font-size:14px;font-weight:500;
+  font-family:'Geist',sans-serif;
+  background:linear-gradient(135deg,var(--emerald),var(--emerald2));
+  color:#fff;border:none;cursor:pointer;
+  transition:all 0.2s;
+  box-shadow:0 4px 16px rgba(16,185,129,0.25);
+}
+.btn-check-main:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 28px rgba(16,185,129,0.35);
+}
+.btn-check-main:active{transform:translateY(0);}
+.btn-check-main.loading{opacity:0.7;pointer-events:none;}
+
+/* ── Right Panel ── */
+.panel{
+  display:flex;flex-direction:column;
+  background:var(--bg2);
+}
+
+.panel-section{
+  padding:20px;
+  border-bottom:1px solid var(--border);
+}
+
+.panel-label{
+  font-size:10px;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--text3);
+  margin-bottom:16px;
+}
+
+/* Score */
+.score-display{
+  display:flex;align-items:center;gap:16px;
+}
+
+.score-ring-wrap{position:relative;width:72px;height:72px;flex-shrink:0;}
+
+.score-ring-wrap svg{transform:rotate(-90deg);}
+
+.score-number{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:600;
+  font-family:'Geist',monospace;
+}
+
+.score-info h3{
+  font-size:18px;font-weight:600;margin-bottom:4px;
+}
+.score-info p{font-size:12px;color:var(--text2);}
+
+.score-bar{
+  margin-top:14px;
+  height:4px;border-radius:999px;
+  background:var(--glass2);overflow:hidden;
+}
+.score-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--emerald),#34d399);
+  transition:width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Issue categories */
+.issue-cats{display:flex;flex-direction:column;gap:8px;}
+
+.issue-cat{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;border-radius:var(--r12);
+  border:1px solid var(--border);
+  background:var(--glass);
+  transition:all 0.15s;cursor:default;
+}
+.issue-cat:hover{background:var(--glass2);border-color:var(--border2);}
+
+.issue-cat-left{display:flex;align-items:center;gap:10px;}
+
+.issue-cat-icon{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+}
+
+.issue-cat-name{font-size:13px;font-weight:500;}
+.issue-cat-desc{font-size:11px;color:var(--text3);}
+
+.issue-cat-count{
+  font-size:13px;font-weight:600;
+  min-width:20px;text-align:right;
+}
+
+/* Issues list */
+.issues-list{
+  display:flex;flex-direction:column;gap:6px;
+  max-height:280px;overflow-y:auto;
+}
+.issues-list::-webkit-scrollbar{width:3px;}
+.issues-list::-webkit-scrollbar-track{background:transparent;}
+.issues-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:999px;}
+
+.issue-item{
+  padding:10px 12px;border-radius:var(--r12);
+  border:1px solid var(--border);background:var(--glass);
+  cursor:pointer;transition:all 0.15s;
+  border-left:2px solid transparent;
+}
+.issue-item:hover{background:var(--glass2);transform:translateX(2px);}
+.issue-item.type-grammar{border-left-color:var(--red);}
+.issue-item.type-style{border-left-color:var(--amber);}
+.issue-item.type-spelling{border-left-color:var(--blue);}
+.issue-item.type-rule{border-left-color:var(--violet);}
+
+.issue-item-msg{font-size:12px;color:var(--text);line-height:1.4;margin-bottom:6px;}
+.issue-item-word{
+  font-family:'Geist Mono',monospace;font-size:11px;
+  color:var(--amber);background:var(--amber-g);
+  padding:1px 6px;border-radius:4px;display:inline-block;
+}
+
+.sugg-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;}
+.sugg-btn{
+  font-size:11px;padding:3px 8px;border-radius:6px;
+  border:1px solid var(--border2);background:transparent;
+  color:var(--emerald);font-family:'Geist Mono',monospace;
+  cursor:pointer;transition:all 0.15s;
+}
+.sugg-btn:hover{background:var(--emerald-g);border-color:var(--emerald-s);}
+
+/* Empty / success state */
+.panel-empty{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:32px 20px;text-align:center;
+  gap:12px;
+}
+.panel-empty-icon{
+  width:48px;height:48px;border-radius:16px;
+  background:var(--emerald-g);border:1px solid var(--emerald-s);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.panel-empty h4{font-size:14px;font-weight:500;color:var(--text);}
+.panel-empty p{font-size:12px;color:var(--text3);line-height:1.5;}
+
+/* ── Sample cards ── */
+.samples-section{margin-top:40px;animation:fadeUp 0.6s 0.3s ease both;}
+
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.section-title{font-size:13px;font-weight:500;color:var(--text2);}
+
+.samples-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+
+.sample-card{
+  background:var(--bg1);
+  border:1px solid var(--border);
+  border-radius:var(--r16);padding:16px;
+  cursor:pointer;transition:all 0.2s;
+  position:relative;overflow:hidden;
+}
+.sample-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--glass),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.sample-card:hover{
+  border-color:var(--border2);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.3);
+}
+.sample-card:hover::before{opacity:1;}
+
+.sample-card-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:500;letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;
+  margin-bottom:10px;
+}
+.tag-grammar{background:var(--red-g);color:var(--red);}
+.tag-style{background:var(--amber-g);color:var(--amber);}
+.tag-verb{background:var(--violet-g);color:var(--violet);}
+.tag-article{background:var(--blue-g);color:var(--blue);}
+.tag-plural{background:rgba(52,211,153,0.1);color:#34d399;}
+.tag-double{background:rgba(251,113,133,0.1);color:#fb7185;}
+
+.sample-card-text{
+  font-size:13px;color:var(--text);line-height:1.6;margin-bottom:8px;
+}
+.sample-card-hint{font-size:11px;color:var(--text3);}
+
+/* ── Feature highlights ── */
+.features-section{margin-top:40px;animation:fadeUp 0.6s 0.35s ease both;}
+
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+
+.feature-card{
+  background:var(--bg1);border:1px solid var(--border);
+  border-radius:var(--r16);padding:20px;
+  transition:all 0.2s;
+}
+.feature-card:hover{
+  border-color:var(--border2);
+  background:var(--bg2);
+}
+
+.feature-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;margin-bottom:14px;
+}
+
+.feature-card h4{font-size:14px;font-weight:500;margin-bottom:6px;}
+.feature-card p{font-size:12px;color:var(--text3);line-height:1.6;}
+
+.feature-badge{
+  display:inline-block;margin-top:10px;
+  font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  padding:2px 8px;border-radius:999px;
+}
+
+/* ── Inline popup ── */
+.inline-popup{
+  position:fixed;z-index:1000;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:var(--r12);
+  padding:12px 14px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.6);
+  min-width:200px;max-width:280px;
+  pointer-events:auto;
+  display:none;
+}
+.inline-popup.show{display:block;animation:popIn 0.15s ease both;}
+
+.popup-header{
+  display:flex;align-items:center;gap:6px;
+  margin-bottom:8px;
+}
+.popup-type-dot{
+  width:7px;height:7px;border-radius:50%;
+}
+.popup-type-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;}
+.popup-msg{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:8px;}
+.popup-suggs{display:flex;gap:5px;flex-wrap:wrap;}
+.popup-sugg{
+  font-size:12px;padding:4px 10px;border-radius:7px;
+  border:1px solid var(--emerald-s);background:var(--emerald-g);
+  color:var(--emerald);font-family:'Geist Mono',monospace;
+  cursor:pointer;transition:all 0.15s;
+}
+.popup-sugg:hover{background:rgba(16,185,129,0.2);}
+
+/* ── Footer ── */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:980px;margin:0 auto;
+}
+.footer-logo{
+  font-family:'Instrument Serif',serif;
+  font-size:16px;color:var(--text2);
+}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.15s;}
+.footer-link:hover{color:var(--text2);}
+.footer-copy{font-size:12px;color:var(--text3);}
+
+/* ── Animations ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.4)}
+  50%{box-shadow:0 0 0 4px rgba(16,185,129,0)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popIn{
+  from{opacity:0;transform:scale(0.95) translateY(4px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.spin{animation:spin 0.8s linear infinite;}
+
+/* Loading dots */
+.loading-dots span{
+  display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:currentColor;margin:0 2px;
+  animation:dots 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2){animation-delay:0.2s;}
+.loading-dots span:nth-child(3){animation-delay:0.4s;}
+@keyframes dots{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+/* Responsive */
+@media(max-width:768px){
+  .app-body{grid-template-columns:1fr;}
+  .panel{border-top:1px solid var(--border);}
+  .editor-pane{border-right:none;}
+  .samples-grid,.features-grid{grid-template-columns:1fr;}
+  nav .nav-links{display:none;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-scene"></div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">✦</div>
+    GrammarChecker
+  </a>
+  <div class="nav-links">
+    <span class="nav-link">Features</span>
+    <span class="nav-link">API</span>
+    <span class="nav-link">Docs</span>
+    <span class="nav-link">Pricing</span>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn nav-btn-ghost">Sign in</button>
+    <button class="nav-btn nav-btn-solid">Get started</button>
+  </div>
+</nav>
+
+<!-- Main -->
+<main>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      AI-powered · Three-layer NLP engine
+    </div>
+    <h1>Write with <em>confidence</em></h1>
+    <p class="hero-sub">GrammarIQ detects grammar, style, and clarity issues in real time using Rule Engine, spaCy NLP, and LanguageTool — all in one.</p>
+    <div class="hero-features">
+      <div class="hero-feat">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Real-time detection
+      </div>
+      <div class="hero-feat">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Inline suggestions
+      </div>
+      <div class="hero-feat">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Grammar scoring
+      </div>
+      <div class="hero-feat">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Flask API ready
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- Titlebar -->
+    <div class="app-titlebar">
+      <div class="app-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="app-titlebar-center">
+        <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--text3)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        grammar_checker / input.txt
+      </div>
+      <span class="word-count" id="word-count">0 words · 0 chars</span>
+    </div>
+
+    <!-- Body -->
+    <div class="app-body">
+
+      <!-- Editor -->
+      <div class="editor-pane">
+        <div class="editor-wrap">
+          <div id="editor-highlight" aria-hidden="true"></div>
+          <textarea
+            id="editor-input"
+            placeholder="Start writing or paste your text here. GrammarIQ will highlight issues in real time..."
+            spellcheck="false"
+            oninput="onEditorInput()"
+          >She don't like to go to the store. He goed to the market yesterday. Their are many reason why I loves this book.</textarea>
+        </div>
+
+        <div class="editor-toolbar">
+          <div class="toolbar-left">
+            <button class="tool-btn" onclick="clearEditor()">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.65"/></svg>
+              Clear
+            </button>
+            <button class="tool-btn" onclick="copyText()">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <button class="btn-check-main" id="check-btn" onclick="runCheck()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span id="btn-label">Check Grammar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel -->
+      <div class="panel" id="side-panel">
+        <div id="panel-content">
+          <!-- populated by JS -->
+          <div class="panel-empty">
+            <div class="panel-empty-icon">✦</div>
+            <h4>Ready to check</h4>
+            <p>Click "Check Grammar" or type to analyze your text with the three-layer NLP engine.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Samples -->
+  <div class="samples-section">
+    <div class="section-header">
+      <span class="section-title">Try an example</span>
+    </div>
+    <div class="samples-grid" id="samples-grid"></div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section">
+    <div class="section-header">
+      <span class="section-title">How it works</span>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--violet-g);">⚙</div>
+        <h4>Rule Engine</h4>
+        <p>20+ hand-crafted regex patterns covering subject-verb agreement, irregular verbs, articles, double negatives, and redundant phrases.</p>
+        <span class="feature-badge" style="background:var(--violet-g);color:var(--violet);">Layer 1 · rules/rule_engine.py</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--emerald-g);">🧠</div>
+        <h4>spaCy NLP</h4>
+        <p>Dependency parsing and POS tagging to catch structural errors invisible to regex. Uses en_core_web_sm for fast, accurate analysis.</p>
+        <span class="feature-badge" style="background:var(--emerald-g);color:var(--emerald);">Layer 2 · nlp/spacy_checker.py</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--blue-g);">📡</div>
+        <h4>LanguageTool</h4>
+        <p>Full grammar and style API covering thousands of language rules. Connects to the public API or your local LanguageTool server.</p>
+        <span class="feature-badge" style="background:var(--blue-g);color:var(--blue);">Layer 3 · utils/language_tool.py</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-logo">GrammarIQ</span>
+  <div class="footer-links">
+    <a class="footer-link" href="#">Docs</a>
+    <a class="footer-link" href="#">GitHub</a>
+    <a class="footer-link" href="#">API</a>
+    <a class="footer-link" href="#">Privacy</a>
+  </div>
+  <span class="footer-copy">Built with Python · spaCy · Flask</span>
+</footer>
+
+<!-- Inline popup -->
+<div class="inline-popup" id="inline-popup">
+  <div class="popup-header">
+    <div class="popup-type-dot" id="popup-dot"></div>
+    <span class="popup-type-label" id="popup-type"></span>
+  </div>
+  <div class="popup-msg" id="popup-msg"></div>
+  <div class="popup-suggs" id="popup-suggs"></div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   RULES — mirrors rules/rule_engine.py
+───────────────────────────────────────────── */
+const RULES = [
+  {pat:/\b(he|she|it)\s+don['']t\b/gi,  msg:"Use 'doesn't' with he/she/it.",             sugg:["doesn't"],         type:"grammar"},
+  {pat:/\b(i|you|we|they)\s+doesn['']t\b/gi, msg:"Use 'don't' with I/you/we/they.",      sugg:["don't"],           type:"grammar"},
+  {pat:/\b(i|you|we|they)\s+has\b/gi,   msg:"Use 'have' with I/you/we/they.",            sugg:["have"],            type:"grammar"},
+  {pat:/\b(he|she|it)\s+have\b/gi,      msg:"Use 'has' with he/she/it.",                 sugg:["has"],             type:"grammar"},
+  {pat:/\bi\s+loves\b/gi,               msg:"Use 'love' with first-person (I).",         sugg:["love"],            type:"grammar"},
+  {pat:/\bgoed\b/gi,                    msg:"'Goed' is wrong. Use 'went'.",               sugg:["went"],            type:"grammar"},
+  {pat:/\bcatched\b/gi,                 msg:"'Catched' is wrong. Use 'caught'.",          sugg:["caught"],          type:"grammar"},
+  {pat:/\brunned\b/gi,                  msg:"'Runned' is wrong. Use 'ran'.",              sugg:["ran"],             type:"grammar"},
+  {pat:/\bbuyed\b/gi,                   msg:"'Buyed' is wrong. Use 'bought'.",            sugg:["bought"],          type:"grammar"},
+  {pat:/\bdrawed\b/gi,                  msg:"'Drawed' is wrong. Use 'drew'.",             sugg:["drew"],            type:"grammar"},
+  {pat:/\bholded\b/gi,                  msg:"'Holded' is wrong. Use 'held'.",             sugg:["held"],            type:"grammar"},
+  {pat:/\bchildrens\b/gi,               msg:"'Childrens' is wrong — 'children' is already plural.", sugg:["children"], type:"grammar"},
+  {pat:/\bmens\b/gi,                    msg:"'Mens' is wrong — 'men' is already plural.", sugg:["men"],             type:"grammar"},
+  {pat:/\btheir\s+(is|are|was|were)\b/gi, msg:"Use 'there' for existence/location.",     sugg:["there"],           type:"grammar"},
+  {pat:/\b(don['']t|doesn['']t|didn['']t)\s+\w*\s*(nothing|nobody|nowhere|never)\b/gi, msg:"Double negative detected.", sugg:["anything","anyone","anywhere"], type:"grammar"},
+  {pat:/\ba\s+([aeiou][a-z]+)/gi,       msg:"Use 'an' before vowel sounds.",             sugg:["an"],              type:"grammar"},
+  {pat:/\ban\s+([^aeiou\s][a-z]+)/gi,   msg:"Use 'a' before consonant sounds.",          sugg:["a"],               type:"grammar"},
+  {pat:/\bvery\s+unique\b/gi,           msg:"'Unique' can't be modified — drop 'very'.", sugg:["unique"],          type:"style"},
+  {pat:/\bthe\s+reason\s+why\s+is\s+because\b/gi, msg:"Redundant. Use 'the reason is that'.", sugg:["The reason is that"], type:"style"},
+  {pat:/\b(he|she|it)\s+go\b/gi,        msg:"Use 'goes' (present) or 'went' (past).",   sugg:["goes","went"],     type:"grammar"},
+];
+
+/* ─────────────────────────────────────────────
+   SAMPLES
+───────────────────────────────────────────── */
+const SAMPLES = [
+  {text:"She don't like apples.",        tag:"Grammar",  tagClass:"tag-grammar", hint:"Subject-verb agreement"},
+  {text:"He goed to school yesterday.",  tag:"Verb",     tagClass:"tag-verb",    hint:"Irregular past tense"},
+  {text:"The childrens are playing.",    tag:"Plural",   tagClass:"tag-plural",  hint:"Irregular plural noun"},
+  {text:"Their is a problem here.",      tag:"Grammar",  tagClass:"tag-grammar", hint:"There / their confusion"},
+  {text:"She is a engineer.",            tag:"Article",  tagClass:"tag-article", hint:"Article before vowel sound"},
+  {text:"I don't know nothing about it.",tag:"Style",    tagClass:"tag-double",  hint:"Double negative"},
+];
+
+/* ─────────────────────────────────────────────
+   RENDER SAMPLES
+───────────────────────────────────────────── */
+const grid = document.getElementById('samples-grid');
+SAMPLES.forEach(s => {
+  const el = document.createElement('div');
+  el.className = 'sample-card';
+  el.innerHTML = `
+    <div class="sample-card-tag ${s.tagClass}">${s.tag}</div>
+    <div class="sample-card-text">"${s.text}"</div>
+    <div class="sample-card-hint">${s.hint}</div>`;
+  el.onclick = () => {
+    document.getElementById('editor-input').value = s.text;
+    onEditorInput();
+    runCheck();
+  };
+  grid.appendChild(el);
+});
+
+/* ─────────────────────────────────────────────
+   EDITOR SYNC
+───────────────────────────────────────────── */
+let currentErrors = [];
+let lastText = '';
+
+function onEditorInput() {
+  const ta = document.getElementById('editor-input');
+  const text = ta.value;
+  lastText = text;
+  updateWordCount(text);
+  syncHighlight(text, []);
+}
+
+function updateWordCount(text) {
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  document.getElementById('word-count').textContent = `${words} word${words!==1?'s':''} · ${text.length} chars`;
+}
+
+function syncHighlight(text, errors) {
+  const hl = document.getElementById('editor-highlight');
+  if (!errors.length) {
+    hl.textContent = text;
+    return;
+  }
+  /* Build spans */
+  let result = '';
+  let pos = 0;
+  const sorted = [...errors].sort((a,b) => a.offset - b.offset);
+  sorted.forEach(e => {
+    if (e.offset > pos) result += escHtml(text.slice(pos, e.offset));
+    const cls = e.type === 'style' ? 'err-style' : e.type === 'spelling' ? 'err-spelling' : 'err-grammar';
+    const matched = text.slice(e.offset, e.offset + e.len);
+    result += `<span class="${cls}" data-idx="${e.idx}" onclick="showPopup(event,${e.idx})">${escHtml(matched)}</span>`;
+    pos = e.offset + e.len;
+  });
+  if (pos < text.length) result += escHtml(text.slice(pos));
+  hl.innerHTML = result;
+}
+
+/* ─────────────────────────────────────────────
+   CHECK
+───────────────────────────────────────────── */
+async function runCheck() {
+  const text = document.getElementById('editor-input').value.trim();
+  if (!text) return;
+
+  const btn = document.getElementById('check-btn');
+  const lbl = document.getElementById('btn-label');
+  btn.classList.add('loading');
+  lbl.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span>';
+
+  /* Small delay for UX */
+  await new Promise(r => setTimeout(r, 450));
+
+  let errors = [];
+
+  /* Try Flask backend first */
+  try {
+    const res = await fetch('/check', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text})
+    });
+    if (res.ok) {
+      const data = await res.json();
+      errors = (data.errors||[]).map((e,i) => ({
+        idx: i,
+        msg: e.message,
+        matched: e.matched_text || '',
+        sugg: e.suggestions || [],
+        type: e.source === 'rule' ? 'grammar' : e.source === 'spacy' ? 'grammar' : 'style',
+        offset: e.offset || 0,
+        len: e.length || (e.matched_text||'').length
+      }));
+    } else { throw new Error('no backend'); }
+  } catch {
+    /* Fallback: client-side rule engine */
+    const seen = new Set();
+    RULES.forEach(rule => {
+      let m; rule.pat.lastIndex = 0;
+      while ((m = rule.pat.exec(text)) !== null) {
+        const key = m.index + ':' + m[0].toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          errors.push({
+            idx: errors.length,
+            msg: rule.msg,
+            matched: m[0],
+            sugg: rule.sugg,
+            type: rule.type,
+            offset: m.index,
+            len: m[0].length
+          });
+        }
+      }
+    });
+  }
+
+  currentErrors = errors;
+  syncHighlight(text, errors);
+  renderPanel(text, errors);
+
+  btn.classList.remove('loading');
+  lbl.textContent = 'Check Grammar';
+}
+
+/* ─────────────────────────────────────────────
+   PANEL
+───────────────────────────────────────────── */
+function renderPanel(text, errors) {
+  const panel = document.getElementById('panel-content');
+  const words = text.trim().split(/\s+/).length;
+  const grammarCount = errors.filter(e => e.type==='grammar').length;
+  const styleCount   = errors.filter(e => e.type==='style').length;
+  const score = Math.max(0, Math.round(100 - (errors.length / Math.max(words,1)) * 220));
+  const circ  = 2 * Math.PI * 26;
+  const dash  = circ * (1 - score/100);
+  const ringColor = score >= 80 ? '#10b981' : score >= 55 ? '#f59e0b' : '#ef4444';
+  const scoreLabel = score >= 80 ? 'Excellent' : score >= 55 ? 'Needs Work' : 'Poor';
+  const labelColor = score >= 80 ? 'var(--emerald)' : score >= 55 ? 'var(--amber)' : 'var(--red)';
+
+  if (errors.length === 0) {
+    panel.innerHTML = `
+      <div class="panel-section">
+        <div class="panel-label">Score</div>
+        <div class="score-display">
+          <div class="score-ring-wrap">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="26" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>
+              <circle cx="36" cy="36" r="26" fill="none" stroke="${ringColor}" stroke-width="5"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"
+                stroke-linecap="round"/>
+            </svg>
+            <div class="score-number" style="color:${ringColor}">${score}</div>
+          </div>
+          <div class="score-info">
+            <h3 style="color:${labelColor}">${scoreLabel}</h3>
+            <p>${words} words analyzed</p>
+          </div>
+        </div>
+        <div class="score-bar"><div class="score-fill" style="width:${score}%;background:${ringColor}"></div></div>
+      </div>
+      <div class="panel-empty" style="flex:1">
+        <div class="panel-empty-icon">✓</div>
+        <h4>All clear!</h4>
+        <p>No grammar issues detected in your text.</p>
+      </div>`;
+    return;
+  }
+
+  const typeIcon = {grammar:'⚡',style:'✦',spelling:'○'};
+
+  panel.innerHTML = `
+    <div class="panel-section">
+      <div class="panel-label">Score</div>
+      <div class="score-display">
+        <div class="score-ring-wrap">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="26" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>
+            <circle cx="36" cy="36" r="26" fill="none" stroke="${ringColor}" stroke-width="5"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"
+              stroke-linecap="round"/>
+          </svg>
+          <div class="score-number" style="color:${ringColor}">${score}</div>
+        </div>
+        <div class="score-info">
+          <h3 style="color:${labelColor}">${scoreLabel}</h3>
+          <p>${errors.length} issue${errors.length!==1?'s':''} found</p>
+        </div>
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:${score}%;background:${ringColor}"></div></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-label">Categories</div>
+      <div class="issue-cats">
+        <div class="issue-cat">
+          <div class="issue-cat-left">
+            <div class="issue-cat-icon" style="background:var(--red-g)">⚡</div>
+            <div>
+              <div class="issue-cat-name">Grammar</div>
+              <div class="issue-cat-desc">Agreement & tense</div>
+            </div>
+          </div>
+          <div class="issue-cat-count" style="color:var(--red)">${grammarCount}</div>
+        </div>
+        <div class="issue-cat">
+          <div class="issue-cat-left">
+            <div class="issue-cat-icon" style="background:var(--amber-g)">✦</div>
+            <div>
+              <div class="issue-cat-name">Style</div>
+              <div class="issue-cat-desc">Clarity & conciseness</div>
+            </div>
+          </div>
+          <div class="issue-cat-count" style="color:var(--amber)">${styleCount}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section" style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+      <div class="panel-label">Issues</div>
+      <div class="issues-list">
+        ${errors.map((e,i) => `
+          <div class="issue-item type-${e.type}" style="animation-delay:${i*0.04}s" onclick="scrollToError(${e.idx})">
+            <div class="issue-item-msg">${escHtml(e.msg)}</div>
+            ${e.matched ? `<div class="issue-item-word">${escHtml(e.matched)}</div>` : ''}
+            ${e.sugg.length ? `<div class="sugg-row">
+              ${e.sugg.slice(0,3).map(s => `<button class="sugg-btn" onclick="event.stopPropagation();applySugg('${escHtml(e.matched)}','${escHtml(s)}')">${escHtml(s)}</button>`).join('')}
+            </div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+/* ─────────────────────────────────────────────
+   POPUP
+───────────────────────────────────────────── */
+function showPopup(event, idx) {
+  event.stopPropagation();
+  const e = currentErrors[idx];
+  if (!e) return;
+  const popup = document.getElementById('inline-popup');
+  const colors = {grammar:['var(--red)','Grammar'],style:['var(--amber)','Style'],spelling:['var(--blue)','Spelling']};
+  const [col,lbl] = colors[e.type]||colors.grammar;
+  document.getElementById('popup-dot').style.background = col;
+  document.getElementById('popup-type').style.color = col;
+  document.getElementById('popup-type').textContent = lbl;
+  document.getElementById('popup-msg').textContent = e.msg;
+  const ps = document.getElementById('popup-suggs');
+  ps.innerHTML = e.sugg.slice(0,4).map(s =>
+    `<button class="popup-sugg" onclick="applySugg('${escHtml(e.matched)}','${escHtml(s)}')">${escHtml(s)}</button>`
+  ).join('');
+  const rect = event.target.getBoundingClientRect();
+  popup.style.left = Math.min(rect.left, window.innerWidth - 300) + 'px';
+  popup.style.top  = (rect.bottom + 8) + 'px';
+  popup.classList.add('show');
+}
+
+document.addEventListener('click', () => {
+  document.getElementById('inline-popup').classList.remove('show');
+});
+
+function scrollToError(idx) {
+  const span = document.querySelector(`[data-idx="${idx}"]`);
+  if (span) span.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ─────────────────────────────────────────────
+   APPLY SUGGESTION
+───────────────────────────────────────────── */
+function applySugg(matched, replacement) {
+  const ta = document.getElementById('editor-input');
+  ta.value = ta.value.replace(new RegExp(escReg(matched),'i'), replacement);
+  document.getElementById('inline-popup').classList.remove('show');
+  onEditorInput();
+  runCheck();
+}
+
+/* ─────────────────────────────────────────────
+   UTILS
+───────────────────────────────────────────── */
+function clearEditor() {
+  document.getElementById('editor-input').value = '';
+  document.getElementById('editor-highlight').innerHTML = '';
+  document.getElementById('panel-content').innerHTML = `
+    <div class="panel-empty">
+      <div class="panel-empty-icon">✦</div>
+      <h4>Ready to check</h4>
+      <p>Click "Check Grammar" or type to analyze your text.</p>
+    </div>`;
+  currentErrors = [];
+  updateWordCount('');
+}
+
+function copyText() {
+  const text = document.getElementById('editor-input').value;
+  navigator.clipboard.writeText(text).catch(()=>{});
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escReg(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+}
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+onEditorInput();
+runCheck();
+</script>
+</body>
+</html>
